@@ -1,10 +1,5 @@
-'use client';
-
 import Image from 'next/image';
-import { Fraunces } from 'next/font/google';
-import { Calendar, Clock, MapPin, MessageCircle, CalendarDays } from 'lucide-react';
-
-const display = Fraunces({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap' });
+import { ArrowUpRight, CalendarCheck, Clock3, MapPin } from 'lucide-react';
 
 const waNumber = '6282154430644';
 
@@ -12,118 +7,94 @@ const eventsData = [
   {
     id: 1,
     title: 'Zoom Kickback Bareng Circle Miracle',
-    date: 'Senin - Sabtu',
-    time: '06:30 - 07:30 WIB',
+    date: 'Senin – Sabtu',
+    time: '06:30 – 07:30 WIB',
     type: 'Online via Zoom',
-    price: 0,
     category: 'Edukasi Publik',
     poster: '/posters/event-1.jpg',
-    waRegisterUrl: `https://wa.me/${waNumber}?text=${encodeURIComponent(
-      "Bismillah, hallo Admin MakLia. Saya ingin mendaftar untuk event: 'Zoom Kickback Bareng Circle Miracle'. Mohon info petunjuk pendaftaran & akses Zoom."
-    )}`,
+    message:
+      "Bismillah, hallo Admin MakLia. Saya ingin mendaftar untuk event: 'Zoom Kickback Bareng Circle Miracle'. Mohon info petunjuk pendaftaran & akses Zoom.",
+  },
+  {
+    id: 2,
+    title: 'Pentingnya Menjauhi Riba',
+    date: "Jum'at, 18 Desember 2026",
+    time: '13:00 – 14:30 WIB',
+    type: 'Masjid Al-Munawwar, Bandung - Jawa Barat',
+    category: 'Majelis Taklim Al-Munawwar',
+    poster: '/posters/event-2.jpeg',
+    wa: '6285842274166',
+    message:
+      "Assalamualaikum Pak Firman, saya ingin mendaftar untuk Kajian MakLia: 'Pentingnya Menjauhi Riba' pada Jum'at, 18 Desember 2026 di Masjid Al-Munawwar, Bandung.",
   },
 ];
 
 export default function Events() {
   return (
-    <section id="events" className="relative overflow-hidden bg-[#FAF6EA] py-16 sm:py-20 lg:py-28">
-      <svg aria-hidden="true" className="absolute inset-0 h-full w-full text-[#0d5a42] opacity-[0.035] pointer-events-none">
-        <defs>
-          <pattern id="khatam-events" width="60" height="60" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="currentColor" strokeWidth="0.8">
-              <rect x="15" y="15" width="30" height="30" />
-              <rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)" />
-              <circle cx="30" cy="30" r="3" />
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#khatam-events)" />
-      </svg>
-
-      <div
-        aria-hidden="true"
-        className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B8923F]/50 to-transparent pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 sm:mb-14 flex flex-col items-center lg:items-end justify-between gap-4 md:flex-row text-center md:text-left">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#B8923F]/40 bg-[#04251b]/5 backdrop-blur-md px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#0d5a42] shadow-sm mb-3">
-              <CalendarDays className="h-4 w-4 text-[#B8923F]" />
-              <span>Jadwal Edukasi &amp; Kajian</span>
-            </div>
-            <h2
-              className={`${display.className} text-balance text-2xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight text-[#04251b] tracking-tight`}
-            >
-              Agenda &amp; seminar terdekat
+    <section id="events" className="surface-light py-16 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-6 border-b border-[#C6A052]/35 pb-8 md:grid-cols-[1fr_.7fr] md:items-end">
+          <div>
+            <p className="section-kicker">04 — Agenda muamalah</p>
+            <h2 className="editorial-heading mt-3 text-4xl text-[#10231C] sm:mt-4 sm:text-5xl lg:text-6xl">
+              Belajar bersama MakLia.
             </h2>
           </div>
-          <p className="max-w-md text-xs sm:text-base leading-relaxed text-[#4a6154]">
-            Pilih agenda edukasi MakLia yang Anda inginkan, lalu amankan kursi pendaftaran langsung via WhatsApp Admin.
+          <p className="max-w-md text-sm leading-[1.85] text-[#4A5D55] md:justify-self-end">
+            Temukan ruang belajar dan kajian yang sesuai, lalu hubungi admin
+            untuk detail agenda dan pendaftaran.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-center items-stretch">
-          {eventsData.map((evt) => (
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-2">
+          {eventsData.map((event) => (
             <article
-              key={evt.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#B8923F]/35 bg-[#FFFDF6] shadow-lg shadow-[#04251b]/5 transition-all duration-300 hover:-translate-y-1 hover:border-[#B8923F]/70 hover:shadow-xl hover:shadow-[#04251b]/10"
+              key={event.id}
+              className="grid grid-cols-1 gap-4 rounded-2xl border border-[#C6A052]/30 bg-white/80 p-4 shadow-[0_16px_48px_rgba(16,35,28,0.06)] sm:grid-cols-[180px_1fr] sm:gap-6 sm:p-6"
             >
-              <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-gradient-to-br from-[#0a4a36] to-[#04251b]">
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-[#0D4735] sm:mx-0 sm:max-w-none">
                 <Image
-                  src={evt.poster}
-                  alt={`Poster ${evt.title}`}
-                  fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  src={event.poster}
+                  alt={`Poster ${event.title}`}
+                  width={1024}
+                  height={1280}
+                  sizes="(min-width: 1024px) 220px, (min-width: 640px) 180px, 40vw"
+                  className="h-full w-full object-cover"
                 />
-                
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#04251b]/85 via-[#04251b]/30 to-transparent z-10" />
-
-                <span className="absolute left-3 top-3 z-20 rounded-full border border-[#D8B66A]/40 bg-[#04251b]/85 backdrop-blur-md px-3 py-1 text-[11px] sm:text-xs font-medium text-[#E8CF92] shadow-sm">
-                  {evt.category}
-                </span>
-
-                <span
-                  className={`${display.className} absolute bottom-3 right-3 z-20 rounded-xl bg-gradient-to-r from-[#D8B66A] to-[#B39045] px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#04251b] shadow-md`}
-                >
-                  {evt.price === 0 ? 'Gratis' : `Rp ${evt.price.toLocaleString('id-ID')}`}
-                </span>
               </div>
-
-              <div className="flex flex-1 flex-col p-5 sm:p-6 text-left">
-                <h3
-                  className={`${display.className} line-clamp-2 min-h-[3rem] text-base sm:text-xl font-bold leading-snug text-[#04251b]`}
-                >
-                  {evt.title}
+              <div className="flex flex-col items-start">
+                <p className="inline-flex items-center gap-2 text-[0.6rem] font-bold uppercase tracking-[0.15em] text-[#8C6B31]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C6A052]/30 bg-[#0D4735]/10 text-[#0D4735]">
+                    <CalendarCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  {event.category}
+                </p>
+                <h3 className="mt-3 font-editorial text-2xl leading-tight text-[#10231C] sm:mt-4 sm:text-3xl">
+                  {event.title}
                 </h3>
-
-                <ul className="mt-4 space-y-2.5 border-t border-[#04251b]/10 pt-4 text-xs sm:text-sm text-[#3f574b]">
-                  <li className="flex items-center gap-2.5">
-                    <Calendar className="h-4 w-4 shrink-0 text-[#0d7a57]" aria-hidden="true" />
-                    <span>{evt.date}</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 shrink-0 text-[#0d7a57]" aria-hidden="true" />
-                    <span>{evt.time}</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#0d7a57]" aria-hidden="true" />
-                    <span>{evt.type}</span>
-                  </li>
-                </ul>
-
-                <div className="mt-6 pt-2">
-                  <a
-                    href={evt.waRegisterUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#04251b] px-5 py-3 text-xs sm:text-sm font-bold text-[#E8CF92] shadow-md shadow-[#04251b]/20 transition-all duration-300 hover:bg-[#0a4a36] hover:shadow-lg active:scale-[0.98]"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#D8B66A]" aria-hidden="true" />
-                    <span>Daftar via WhatsApp</span>
-                  </a>
+                <div className="mt-4 space-y-2.5 text-xs text-[#4A5D55] sm:mt-5 sm:space-y-3">
+                  <p className="flex items-center gap-2">
+                    <CalendarCheck className="h-4 w-4 text-[#A77F37]" strokeWidth={1.5} aria-hidden="true" />
+                    {event.date}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Clock3 className="h-4 w-4 text-[#A77F37]" strokeWidth={1.5} aria-hidden="true" />
+                    {event.time}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#A77F37]" strokeWidth={1.5} aria-hidden="true" />
+                    {event.type}
+                  </p>
                 </div>
+                <a
+                  href={`https://wa.me/${event.wa || waNumber}?text=${encodeURIComponent(event.message)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="primary-button mt-5 min-h-12 w-full rounded-xl px-4 py-3 sm:mt-6 sm:w-auto"
+                >
+                  Tanya pendaftaran
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </a>
               </div>
             </article>
           ))}

@@ -1,21 +1,25 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const editorial = Cormorant_Garamond({
+  variable: '--font-editorial',
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const body = Plus_Jakarta_Sans({
+  variable: '--font-body',
   subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
   title: 'MakLia - Mentor & Konsultan Keuangan Syariah | Ex-Banker 15 Tahun',
   description:
-    'Landing page resmi MakLia: Layanan konsultasi keuangan syariah keluarga & UMKM, seminar bebas riba, dan kerja sama co-event.',
+    'Pendampingan keuangan syariah untuk keluarga dan UMKM, konsultasi privat, serta seminar muamalah bersama MakLia, mantan bankir dengan 15 tahun pengalaman.',
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
@@ -24,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MakLia - Mentor & Konsultan Keuangan Syariah | Ex-Banker 15 Tahun',
     description:
-      'Landing page resmi MakLia: Layanan konsultasi keuangan syariah keluarga & UMKM, seminar bebas riba, dan kerja sama co-event.',
+      'Pendampingan keuangan syariah untuk keluarga dan UMKM, konsultasi privat, serta seminar muamalah bersama MakLia.',
     url: 'https://maklia.my.id',
     siteName: 'MakLia Syariah',
     images: [
@@ -47,9 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${editorial.variable} ${body.variable} antialiased`}>
         {children}
       </body>
     </html>

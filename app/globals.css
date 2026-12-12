@@ -1,26 +1,226 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --foreground: #10231c;
+  --emerald-deep: #06281e;
+  --emerald: #0d4735;
+  --gold: #c6a052;
+  --gold-light: #e2c275;
+  --body-muted: #4a5d55;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-editorial);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c6a052;
+  color: #06281e;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.editorial-heading {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.section-kicker {
+  color: #a77f37;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.section-kicker-light {
+  color: #e2c275;
+}
+
+.surface-light {
+  position: relative;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C6A052' stroke-opacity='.11' stroke-width='.7'%3E%3Cpath d='M32 2 38 23 62 32 38 41 32 62 26 41 2 32 26 23Z M8 8 56 56 M56 8 8 56'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 82% 16%, rgb(198 160 82 / 6%), transparent 38%),
+    linear-gradient(125deg, #faf8f3 0%, #fff 56%, #faf8f3 100%);
+  background-size: 64px 64px, auto, auto;
+}
+
+.surface-light::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background-image:
+    linear-gradient(90deg, transparent, rgb(198 160 82 / 28%), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpath d='M10 1 14 5 10 9 6 5Z' fill='none' stroke='%23C6A052' stroke-opacity='.55' stroke-width='.6'/%3E%3C/svg%3E");
+  background-position: center, center;
+  background-repeat: no-repeat, repeat-x;
+  background-size: 100% 1px, 20px 10px;
+  content: "";
+  pointer-events: none;
+}
+
+.emerald-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 86% 12%, #17634b 0%, transparent 36%),
+    radial-gradient(ellipse at 16% 90%, rgb(14 71 53 / 78%), transparent 43%),
+    linear-gradient(135deg, #06291e 0%, #0d4735 58%, #135d46 100%);
+}
+
+.emerald-atmosphere::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E2C275' stroke-width='.65'%3E%3Cpath d='M32 2 38 23 62 32 38 41 32 62 26 41 2 32 26 23Z M8 8 56 56 M56 8 8 56 M2 2 62 62 M62 2 2 62'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  content: "";
+  mask-image: radial-gradient(ellipse at center, transparent 5%, #000 92%);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.emerald-services {
+  background:
+    radial-gradient(ellipse at 84% 18%, rgb(226 194 117 / 9%), transparent 38%),
+    linear-gradient(135deg, #072e22 0%, #104f3c 100%);
+}
+
+.emerald-footer {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(19 93 70 / 50%), transparent 45%),
+    linear-gradient(135deg, #052118 0%, #06291e 100%);
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.portrait-spotlight {
+  background:
+    radial-gradient(circle at 50% 35%, rgb(226 194 117 / 28%) 0%, rgb(20 108 80 / 45%) 45%, rgb(5 34 25 / 95%) 100%);
+}
+
+.portrait-spotlight::before,
+.portrait-spotlight::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-spotlight::before {
+  z-index: 20;
+  inset: 7px;
+  border: 1px solid rgb(226 194 117 / 32%);
+  border-radius: 132px 132px 1rem 1rem;
+  box-shadow: inset 0 0 28px rgb(226 194 117 / 12%), 0 0 28px rgb(226 194 117 / 12%);
+}
+
+.portrait-spotlight::after {
+  z-index: 20;
+  background: radial-gradient(ellipse at 50% 12%, rgb(255 235 190 / 18%), transparent 40%);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 0.85rem;
+  transition:
+    background-color 300ms ease-out,
+    border-color 300ms ease-out,
+    color 300ms ease-out,
+    transform 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+
+.primary-button {
+  border: 1px solid #dfbe6f;
+  background: linear-gradient(135deg, #dfbe6f 0%, #b68b36 100%);
+  color: #10231c;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 5px 16px rgb(6 40 30 / 12%);
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #e8cd8e 0%, #c59a4a 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), 0 9px 22px rgb(6 40 30 / 20%);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  border: 1px solid rgb(226 194 117 / 55%);
+  border-radius: 0.85rem;
+  color: #f9f6ee;
+}
+
+.secondary-button:focus-visible,
+.primary-button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e2c275;
+  outline-offset: 3px;
+}
+
+.secondary-button:hover {
+  border-color: #e2c275;
+  background: rgb(249 246 238 / 8%);
+}
+
+.text-link {
+  color: #8c6b31;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: color 300ms ease-out;
+}
+
+.text-link:hover {
+  color: #0d4735;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
