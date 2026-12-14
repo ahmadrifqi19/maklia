@@ -13,30 +13,31 @@ const editorial = Cormorant_Garamond({
 const body = Plus_Jakarta_Sans({
   variable: '--font-body',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'MakLia - Mentor & Konsultan Keuangan Syariah | Ex-Banker 15 Tahun',
+  title: 'MakLia Official (@maklia.official) — Pendampingan Keuangan Syariah & Barakah',
   description:
-    'Pendampingan keuangan syariah untuk keluarga dan UMKM, konsultasi privat, serta seminar muamalah bersama MakLia, mantan bankir dengan 15 tahun pengalaman.',
+    'Oriented to Allah. Supporting peaceful financial resolutions. Praktisi perbankan 15+ tahun & trainer muamalah yang mendampingi keluarga dan UMKM memulihkan ketenangan finansial dan keberkahan.',
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
     apple: '/logo.png',
   },
   openGraph: {
-    title: 'MakLia - Mentor & Konsultan Keuangan Syariah | Ex-Banker 15 Tahun',
+    title: 'MakLia Official (@maklia.official) — Pendampingan Keuangan Syariah & Barakah',
     description:
-      'Pendampingan keuangan syariah untuk keluarga dan UMKM, konsultasi privat, serta seminar muamalah bersama MakLia.',
+      'Oriented to Allah. Supporting peaceful financial resolutions. Trainer & praktisi perbankan yang membantu keluarga dan UMKM menata keuangan penuh ketenangan dan barakah.',
     url: 'https://maklia.my.id',
-    siteName: 'MakLia Syariah',
+    siteName: 'MakLia Official',
     images: [
       {
         url: 'https://maklia.my.id/logo.png',
-        width: 800,
-        height: 600,
-        alt: 'Logo MakLia',
+        width: 854,
+        height: 437,
+        alt: 'Logo MakLia Official',
       },
     ],
     locale: 'id_ID',
